@@ -92,7 +92,7 @@ region() {  # region <文件> <起始正则> <结束正则>：去掉行尾 \r �
 # 名称|文件（相对仓库根）|起始正则|结束正则|期望指纹
 PINS=(
   "SKILL.md 治理铁律＋第 -2/-0.5/-1 步|SKILL.md|^## 治理铁律|^### 第 -0.5b 步|d822c006f1787f24adcc25264b337eaff25dbbeb83a7ca351f7c30f860e156f8"
-  "SKILL.md 第 3 步四指令、运行上限与触顶出口|SKILL.md|^\*\*四指令控节奏|^### 推理外化纪律|43a1a0d5e56a882db3be6293324b9e0856b60ba1e36d72b89d9fbd25ae2c3ba4"
+  "SKILL.md 第 3 步四指令、运行上限与触顶出口|SKILL.md|^\*\*四指令控节奏|^### 推理外化纪律|28c013a95c235ecdede38c9da3bf52b1203a1bbb3462e9e8b6dd050a00f02774"
   "SKILL.md 第 5 步终裁稿规则|SKILL.md|^### 第 5 步|^\*\*一句话终裁格式|09a8f866010f6c9f41d29e283d92ed9f63661a6f9b437f456728b7a5e40df89d"
   "SKILL.md 输出契约|SKILL.md|^## 输出契约|^## 不适用清单|83d4a6f157d7a34c0969c6c146b662dc63567eb2ae0a3c0a65262432e164b424"
   "references/three-teams.md 不得代裁四条|references/three-teams.md|^## 不得代裁四条|^## 意外视角|055bebd5d4fd1f6dc7e5e6067f8ae2acece8ba508d030910b021da03347cd375"
