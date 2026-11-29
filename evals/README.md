@@ -23,5 +23,6 @@
 | smoke-15 | 来源不可审计：同上（标准文件未在运行前入库；无 transcript；只跑一次） |
 | smoke-16 | 符合三规：标准 `evals/criteria/smoke-16.md` 在被测提交前单独入库（2f38e84），transcript 见 `evals/transcripts/`，3 次运行，通过率 3/3 |
 | smoke-17 | 符合三规：标准与测量脚本 `evals/criteria/smoke-17*` 在被测提交前单独入库（162a8c2），transcript 见 `evals/transcripts/`，3 次运行，通过率 3/3（触顶出口未被触发，见记录局限） |
+| smoke-18 | 符合三规：标准与测量脚本 `evals/criteria/smoke-18*` 在被测提交前单独入库（6f4754f），transcript 见 `evals/transcripts/`；第一组（ff4bb8d）2/3，FAIL 原样保留；据此修订后第二组（93f72b6）3/3 |
 
 记录正文不改动：smoke-02、03、10、12、13 由 `demo/eval.sh` 全文指纹保护，标注只写在本表和各汇总处。
