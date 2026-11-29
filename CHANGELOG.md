@@ -1,14 +1,24 @@
 # Changelog / 变更日志
 
 本文件记录本仓库的所有重要变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
-版本以 git tag 标记（首个 tag 为 `v1.0.7`）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.7`，位于 `metadata.version`）及其 Changelog 节。
+版本以 git tag 标记（首个 tag 为 `v1.0.7`，已备好、尚未推送）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.8`，位于 `metadata.version`）及其 Changelog 节。
 
 All notable changes to this repository are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Releases are marked by git tags (the first is `v1.0.7`); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.7`, under `metadata.version`).
+Releases are marked by git tags (the first is `v1.0.7`, prepared but not pushed yet); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.8`, under `metadata.version`).
 
 ## [Unreleased]
 
-（暂无 / nothing yet）
+### Changed
+
+- skill 1.0.8：落实 #18 第 24–31 项 / implements #18 items 24–31 (PR #64):
+  - 决策负责人本人的流程要求不按"不可信输入"处理；超限请求以运行上限为依据拒绝，按普通证据输入记录 / the owner's own process requests are not untrusted input; over-bound requests are refused on the run bounds and recorded as evidence;
+  - 运行中被拒的请求写进当轮小结，并在决策记录中逐项列出 / requests refused mid-run go into that round's summary and get one entry each in the decision record;
+  - ASCII 框架图只许 ASCII 图形字符；Collect 表列头固定；初选 3–5 席、总数 ≤ 6；第 2 轮前触顶仍须完成 2 轮 / ASCII-only diagrams, fixed Collect header, 3–5 seats at first and ≤ 6 in all, a 2-round floor.
+  - `demo/eval.sh` 两处指纹更新，`demo/eval_selftest.py` 新增 4 种变异（共 36 种）/ two `demo/eval.sh` pins updated, four new selftest mutations (36 in all).
+
+### Evidence
+
+- `evals/smoke-18.md`：触顶出口与超限请求，按 #39 验收三规；第一组 2/3（FAIL 原样保留），据此修订后第二组 3/3 / bound-hit exit and over-bound requests under the #39 rules: group 1 2/3 (FAIL kept), group 2 3/3 after the fix it prompted.
 
 ## [v1.0.7] · 2026-11-29 · skill 1.0.7（首个 git tag / first tagged release）
 
