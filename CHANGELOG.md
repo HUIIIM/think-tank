@@ -1,10 +1,10 @@
 # Changelog / 变更日志
 
 本文件记录本仓库的所有重要变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
-版本以 git tag 标记（首个 tag 为 `v1.0.7`，已备好、尚未推送）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.10`，位于 `metadata.version`）及其 Changelog 节。
+版本以 git tag 标记（首个 tag 为 `v1.0.7`，附注 tag 指向 `f5cc98f`）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.10`，位于 `metadata.version`）及其 Changelog 节。
 
 All notable changes to this repository are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Releases are marked by git tags (the first is `v1.0.7`, prepared but not pushed yet); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.10`, under `metadata.version`).
+Releases are marked by git tags (the first is `v1.0.7`, an annotated tag on `f5cc98f`); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.10`, under `metadata.version`).
 
 ## [Unreleased]
 
