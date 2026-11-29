@@ -1,15 +1,16 @@
 # Changelog / 变更日志
 
 本文件记录本仓库的所有重要变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
-版本以 git tag 标记（首个 tag 为 `v1.0.7`，已备好、尚未推送）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.9`，位于 `metadata.version`）及其 Changelog 节。
+版本以 git tag 标记（首个 tag 为 `v1.0.7`，已备好、尚未推送）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.10`，位于 `metadata.version`）及其 Changelog 节。
 
 All notable changes to this repository are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Releases are marked by git tags (the first is `v1.0.7`, prepared but not pushed yet); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.9`, under `metadata.version`).
+Releases are marked by git tags (the first is `v1.0.7`, prepared but not pushed yet); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.10`, under `metadata.version`).
 
 ## [Unreleased]
 
 ### Changed
 
+- skill 1.0.10：落实 #18 第 32–41 项 / implements #18 items 32–41: 证据等级按本次运行实际看到的证据定，输入中未核实的数字记 [未确认] / grades follow evidence seen in the run; 共识只计明确表态的席位 / consensus counts explicit positions only; 「触顶未收敛」只标事实与判断分歧 / the bound-hit tag only for factual and judgement disagreements; 每条交互指令写进当轮小结 / every interactive command logged; "本人提出"的认定 / what counts as the owner's own request; 2 轮下限优先及其兜底 / 2-round floor precedence; 决策记录模板：阈值取自数字口径、观察期写成起始日期＋天数、记录标题用 `###` / template: thresholds from the figures, windows as start date + days, record heading `###`. `demo/eval.sh` 两处指纹更新、自测新增 3 种变异 / two pins updated, three new selftest mutations.
 - skill 1.0.9：决策负责人改为输入参数（默认 Miao；只认决策陈述中写明的人），Stake、门禁 0、蓝队、开场定义、three-teams、决策记录模板与 demo 骨架随之改写；董事长、CEO 与不得代裁四条不变 / the decision owner becomes an input (default Miao; only a name in the decision statement counts); chairman, CEO and the four non-delegable categories unchanged (#8 roadmap item 9, PR #65).
 - 出处说明：章程正本未公开；黄升一书出处未核实；W1/R8/H-017 为内部编号；live-panel-skill 补同名公开仓库链接，归属注明为推断 / provenance notes: charter not public, 黄升 book unverified, W1/R8/H-017 internal, live-panel-skill linked with the attribution marked as an inference (#8 roadmap item 10, PR #65).
 - skill 1.0.8：落实 #18 第 24–31 项 / implements #18 items 24–31 (PR #64):
