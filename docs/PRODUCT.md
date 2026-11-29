@@ -1,10 +1,10 @@
 # think-tank（智囊团辩证决策）— 产品一页纸
 
-> 状态：active · 版本：1.0.8（`SKILL.md` frontmatter `metadata.version`；最新 git tag `v1.0.7`（附注 tag，指向 PR #63 的合并提交）及同名 Release）· 更新：2026-11-29
+> 状态：active · 版本：1.0.9（`SKILL.md` frontmatter `metadata.version`；最新 git tag `v1.0.7`（附注 tag，指向 PR #63 的合并提交）及同名 Release）· 更新：2026-11-29
 > 所属：[vertciti](https://vertciti.com) — 一家公司，一个人生。
 
 ## 一句话
-决策负责人（首要是 Miao 本人或其运营 agent）用它把一个**真实待决策事项**交给红/蓝/白三队加意外视角做结构化多轮辩论，得到总协调裁决书、CEO 终裁稿（接/改/驳）和一份可回溯的 编号决策记录。CEO＝J.A.R.V.I.S.（中枢，董事长常设授权下的终裁者）：运营 agent 等执行会话只出终裁稿，终裁以中枢发字为准（`SKILL.md` 治理铁律）。
+使用者（首要是 Miao 本人或其运营 agent）用它把一个**真实待决策事项**交给红/蓝/白三队加意外视角做结构化多轮辩论，得到总协调裁决书、CEO 终裁稿（接/改/驳）和一份可回溯的 编号决策记录。CEO＝J.A.R.V.I.S.（中枢，董事长常设授权下的终裁者）：运营 agent 等执行会话只出终裁稿，终裁以中枢发字为准（`SKILL.md` 治理铁律）。
 
 *English:* A Claude skill that runs a real pending decision through a structured red/blue/white-team debate (plus an outside view) and outputs a coordinator's ruling, a draft CEO verdict (accept / revise / reject; final only when the CEO, J.A.R.V.I.S., signs off) and a D-numbered decision record.
 
@@ -13,7 +13,7 @@
 - 现在的替代做法：在脑中自行权衡，或向单一 AI 对话求建议；缺少对抗结构、论点压缩和存档，事后无法回溯"当时为什么这么选"。
 
 ## 给谁
-- 首要用户：Miao 本人及其运营 agent（`SKILL.md`："Stake 是 Miao 的人生"）；也可供需要结构化研判战略级/跨域决策的使用者参考。
+- 首要用户：Miao 本人及其运营 agent（`SKILL.md`："Stake 是决策负责人的人生"，决策负责人为输入参数、默认 Miao）；其他使用者在决策陈述里写明决策负责人即可，蓝队站这个人一边。
 - 不是给谁：P0 故障/舆情/涉法紧急事项（先执行、24h 内补记录）；纯执行层调度；抽象议题或练笔（`SKILL.md` "不适用清单"）。
 
 ## 怎么用（三步）
@@ -55,7 +55,7 @@
 ## 路线图
 | 阶段 | 内容 | 退出标准 |
 |---|---|---|
-| Now | v1.0.8 落实 #18 第 24–31 项（超限请求以运行上限为依据、逐项记入决策记录，ASCII 机检，Collect 列头，席位口径，2 轮下限），触顶出口由 smoke-18 验证（初稿 2/3，修订后 3/3）；v1.0.7 写明运行上限（轮次 ≤ 4、席位 ≤ 6、单段与全文字数、工具调用 ≤ 10）与触顶出口（SOTA ARCH-4），验收见 smoke-17；v1.0.6 写明 CEO＝J.A.R.V.I.S.、执行会话只出终裁稿，决策记录字段清单纳入结果回路字段（#38、#47），首个按验收三规执行的运行 smoke-16 通过 3/3 | 未确认（TBD） |
+| Now | v1.0.9 决策负责人改为输入参数（默认 Miao）并补出处说明（#8 路线图第 9、10 项）；v1.0.8 落实 #18 第 24–31 项（超限请求以运行上限为依据、逐项记入决策记录，ASCII 机检，Collect 列头，席位口径，2 轮下限），触顶出口由 smoke-18 验证（初稿 2/3，修订后 3/3）；v1.0.7 写明运行上限（轮次 ≤ 4、席位 ≤ 6、单段与全文字数、工具调用 ≤ 10）与触顶出口（SOTA ARCH-4），验收见 smoke-17；v1.0.6 写明 CEO＝J.A.R.V.I.S.、执行会话只出终裁稿，决策记录字段清单纳入结果回路字段（#38、#47），首个按验收三规执行的运行 smoke-16 通过 3/3 | 未确认（TBD） |
 | Next | 完整辩论 dry-run 测试工具，带 transcript 捕获（原 README Roadmap，`2d7bf80` 已删） | 未确认（TBD） |
 | Next | 决策结果回路：模板已有置信度、预期结果、复评日期、实际结果、状态字段，`scripts/review_due.py` 列出到期记录；尚未接入定时提醒，也没有真实记录的复评数据 | 真实归档目录按期跑 `review_due.py --strict`，到期记录都已填写实际结果 |
 | Later | 决策记录归档索引：按主题/结论检索 记录编号（原 README Roadmap，`2d7bf80` 已删） | 未确认（TBD） |
