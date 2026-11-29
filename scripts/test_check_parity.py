@@ -100,6 +100,8 @@ CASES: dict[str, tuple[Edit, int, str]] = {
     "SKILL.en.md prose reworded only": (replace("SKILL.en.md", "dropped outright", "set aside outright"), 0, "通过"),
     "SKILL.en.md header note changed only": (replace("SKILL.en.md", "reference translation", "translation"), 0, "通过"),
     "SKILL.en.md marker missing": (replace("SKILL.en.md", "<!-- Body starts", "<!-- Body"), 1, "SKILL.en.md 须恰有一行正文开始标记"),
+    "SKILL.en.md paragraph added": (replace("SKILL.en.md", "Figures and their basis", "Figures\n\nand their basis"), 1, "SKILL.en.md 与 SKILL.md 正文 的段落数"),
+    "SKILL.en.md table cell added": (replace("SKILL.en.md", "\n| ", "\n| x | ", ), 1, "SKILL.en.md 与 SKILL.md 正文 的各表格行的单元格数"),
     "SKILL.en.md missing": (remove("SKILL.en.md"), 1, "无法读取"),
     "README.zh.md missing": (remove("README.zh.md"), 1, "无法读取"),
     "SKILL.zh.md missing": (remove("SKILL.zh.md"), 1, "无法读取"),

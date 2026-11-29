@@ -160,7 +160,7 @@ Output according to the McKinsey working method (see `references/three-teams.md`
 2. Consensus of the three teams (listed as N/N).
 3. Real disagreements and rulings (for each disagreement: red team challenge → blue team position → white team plan → chief coordinator rules accept/revise/reject + reason).
 4. Item-by-item response to the red team's challenges (skipping is not allowed).
-5. Figures (anything involving money/time/scale must have numbers; no "substantially" or "significantly").
+5. Figures and their basis (anything involving money/time/scale must have numbers; no "substantially" or "significantly").
 6. Open items + review triggers (what evidence, when it appears in the future, triggers a re-evaluation).
 
 ### Step 4.5: Three-step disagreement handling Collect→Dispute→Decide (adopted 2026-10-05)
@@ -169,7 +169,7 @@ Complements the red–blue debate: the debate produces the views of several part
 
 1. **Collect**: each party's answer + confidence (%) + evidence grade ([实证]/[公开]/[推断]/[未确认]), listed side by side; merging or rewriting is forbidden.
 2. **Dispute (list the conflicts)**: list only the points of conflict, each written as "who vs. who, disagreeing on what fact / what judgement". Factual conflicts are assigned for verification (who verifies, with what evidence, when they report back); priority/taste conflicts are marked as not subject to fact-checking and go straight to someone who decides:
-   - **Priority conflicts** (disputes over resources/scheduling/the order of figures): first decided by the owner of the group responsible for the matter; cross-group, or no conclusion from the owner within 2h → escalate to the CEO to decide the same day (24h completion rule).
+   - **Priority conflicts** (disputes over resources/scheduling/which definitions or conventions take precedence): first decided by the owner of the group responsible for the matter; cross-group, or no conclusion from the owner within 2h → escalate to the CEO to decide the same day (24h completion rule).
    - **Taste conflicts** (disputes over whether visuals/copy/style are "good"): decided by the owner of deliverable quality (the visual quality inspector has a one-vote veto); cross-domain or deadlocked → escalate to the CEO to decide; stalling with "one more round of research" is not allowed.
    - The end point of escalation is the CEO (org.md: all business decisions are finally settled by the CEO), not the chairman ("waiting for the chairman" = a process incident; the chairman steps in only when explicitly exercising his voting right/veto). Spending matters are the exception and go through the spending hard reservation.
 3. **Decide**: the chief coordinator rules item by item accept/revise/reject + a one-sentence reason, written into the "real disagreements and rulings" section of the ruling; simultaneously entered in the decision record (numbered entries: who decided, what was decided, one-sentence rationale). Factual items under verification are marked "pending verification + re-evaluation trigger" and do not block the overall decision.

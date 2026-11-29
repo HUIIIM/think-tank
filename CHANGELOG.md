@@ -10,7 +10,7 @@ There are no git tags yet, so entries are grouped by merge date (`[Unreleased]` 
 
 ### Added (2026-11-29)
 - `SKILL.en.md`：SKILL.md 正文的英文全文参考译本（#54，中枢裁定原则批准，选项 B）；冲突时以 `SKILL.md` 为准，frontmatter 只在 `SKILL.md` 维护。行内代码（含中文指令词，如 `继续`）逐字保留 / English full-text edition of the skill body, reference only; SKILL.md prevails.
-- `scripts/check_parity.py` 新增 SKILL.en.md 与 SKILL.md 正文的结构对等检查（与 README 一对相同的口径），`scripts/test_check_parity.py` 新增 7 个夹具（共 36 个，另加本仓自检）/ structural parity check for SKILL.en.md, 7 new fixtures.
+- `scripts/check_parity.py` 新增 SKILL.en.md 与 SKILL.md 正文的结构对等检查（与 README 一对相同的口径），`scripts/test_check_parity.py` 新增 9 个夹具（共 38 个，另加本仓自检）/ structural parity check for SKILL.en.md, 9 new fixtures.
 
 ### Changed
 - lint 工具链解冻（SOTA 路线图第 5 项，#8 G11）/ lint toolchain unfrozen (roadmap item 5):

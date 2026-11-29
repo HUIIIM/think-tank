@@ -17,7 +17,7 @@
   (including Chinese command words), so they must match exactly as well.
 
 Limits: a changed or dropped sentence inside a paragraph is not detected, nor are bare URLs
-or emphasis such as **bold**, so the README translation is kept in step by hand. Cells are
+or emphasis such as **bold**, so the README and SKILL.en.md translations are kept in step by hand. Cells are
 counted by "|" characters, so a "|" inside inline code in a table row counts too. Headings are ATX headings at column 0 ("#" to "######"); indented and setext
 headings are not counted. Any line whose first non-space character is "|" counts as a
 table row. Line endings are normalised by text-mode reading, so CRLF and LF compare equal.

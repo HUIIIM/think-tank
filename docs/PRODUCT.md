@@ -41,7 +41,7 @@
 - 运行上限（v1.0.7，SOTA ARCH-4）：`evals/smoke-17.md`——同样按验收三规，3/3；三次都在 2 轮内收敛，触顶出口未被实际触发，有待另测。
 - 不能证明的：辩论质量与决策质量的提升没有量化评估；smoke-01 为单次自测、由执行者自评；没有运行录屏/截图。
 - 双语：`README.zh.md` 是 README 的中文全文版，`SKILL.zh.md` 是 `SKILL.md` 的中文全文版（`SKILL.md` 本身即为中文，正文逐字相同）；CI 中 `scripts/check_parity.py` 校验两对文件同步：SKILL 正文逐字比对；README 只比结构（标题、表格行与单元格、代码块、列表项、段落、行内代码与链接目标），段落内某句话改了查不出，译文须人工同步。夹具见 `scripts/test_check_parity.py`。
-- 英文全文版：`SKILL.en.md` 是 `SKILL.md` 正文的英文参考译本（#54，中枢裁定批准），冲突时以 `SKILL.md` 为准；`scripts/check_parity.py` 校验其结构与 `SKILL.md` 正文一致（标题、段落、列表项、表格行与单元格、行内代码逐字），段落内语句须人工同步。
+- 英文全文版：`SKILL.en.md` 是 `SKILL.md` 正文的英文参考译本（#54，中枢裁定批准），冲突时以 `SKILL.md` 为准；`scripts/check_parity.py` 校验其结构与 `SKILL.md` 正文一致（标题、段落、列表项、表格行与单元格、代码块、行内代码逐字与链接目标），段落内语句须人工同步。
 
 ## 边界与风险
 - 合并流程：改动经 PR 合入。每个 PR 的当前 head 由隔离评估会话判 PASS 后，经 Claude 通道以 HUIIIM 身份合并；写 PR 的会话不合并自己的 PR。必过检查对管理员同样生效，见上文"测试"。
