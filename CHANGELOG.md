@@ -1,23 +1,41 @@
 # Changelog / 变更日志
 
 本文件记录本仓库的所有重要变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
-仓库尚无 git tag，因此按合并日期分节（`[Unreleased]` 为尚未合并的改动）；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.7`，位于 `metadata.version`）及其 Changelog 节。
+版本以 git tag 标记（首个 tag 为 `v1.0.7`）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.7`，位于 `metadata.version`）及其 Changelog 节。
 
 All notable changes to this repository are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-There are no git tags yet, so entries are grouped by merge date (`[Unreleased]` holds what is not merged yet); the skill's own version lives in `SKILL.md` (currently `1.0.7`, under `metadata.version`).
+Releases are marked by git tags (the first is `v1.0.7`); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.7`, under `metadata.version`).
 
 ## [Unreleased]
 
-### Added (2026-11-29)
+（暂无 / nothing yet）
+
+## [v1.0.7] · 2026-11-29 · skill 1.0.7（首个 git tag / first tagged release）
+
+本 tag 指向合并 PR #62 后的 main（`096e1c7`）加上本次 CHANGELOG 整理；`SKILL.md` 正文与 frontmatter 自 PR #60 起未变 / the tag covers everything below; SKILL.md unchanged since PR #60.
+
+### 2026-11-29 · PR #62
+
+#### Added
 - `SKILL.en.md`：SKILL.md 正文的英文全文参考译本（#54，中枢裁定原则批准，选项 B）；冲突时以 `SKILL.md` 为准，frontmatter 只在 `SKILL.md` 维护。行内代码（含中文指令词，如 `继续`）逐字保留 / English full-text edition of the skill body, reference only; SKILL.md prevails.
 - `scripts/check_parity.py` 新增 SKILL.en.md 与 SKILL.md 正文的结构对等检查（与 README 一对相同的口径），`scripts/test_check_parity.py` 新增 9 个夹具（共 38 个，另加本仓自检）/ structural parity check for SKILL.en.md, 9 new fixtures.
 
-### Changed
+### 2026-11-28 · PR #61
+
+#### Changed
 - lint 工具链解冻（SOTA 路线图第 5 项，#8 G11）/ lint toolchain unfrozen (roadmap item 5):
   - `.github/requirements-lint.txt`：ruff 0.6.9 → 0.17.4，mypy 1.11.2 → 2.4.1，shellcheck-py 0.10.0.1 → 0.11.0.1，mypy-extensions 1.1.0 → 1.2.0，types-pyyaml 6.0.12.20250915 → 6.0.12.20261103；mypy 2.x 新增的运行时依赖 ast-serialize、librt、pathspec 一并按哈希固定（工作流用 `--no-deps` 安装）。哈希取自 Python 3.12 / Linux x86_64 wheel，本地已用 Python 3.12 按 `--require-hashes --no-deps` 安装并跑通 lint 作业全部步骤 / hash-pinned, verified with the CI install command on Python 3.12.
   - 修掉新版 ruff 报出的 25 处：`re.M` 等别名改全称（FURB167）、`str.removeprefix`（FURB188）、多余的 `encode("utf-8")`（UP012）、`subprocess.run` 显式 `check=False`（PLW1510，这些调用本来就自行检查返回码）、带 shebang 的脚本加可执行位（EXE001）；`demo/run.py` 保留 `timezone.utc` 并注明原因（不用 3.11 才有的 `datetime.UTC`，零依赖 demo 仍可在 3.11 以下运行），行为不变 / 25 findings fixed without behaviour change.
 
-### Added
+### 2026-11-27 · PR #60、#53
+
+#### Changed
+- SKILL.md v1.0.7 / skill 1.0.7 (SOTA ARCH-4):
+  - 第 3 步新增"运行上限（硬约束）"：辩证轮次 ≤ 4（每轮以 `### 第 N 轮` 开头）、总席位 ≤ 6、初稿每席 ≤ 500 字、辩证每段与主持人每轮小结 ≤ 400 字、全部交付物 ≤ 12000 字、工具调用 ≤ 10 次；上限对决策负责人的"多辩几轮"同样适用。新增"触顶出口"：停止辩证、进入第 4 步、未收敛分歧标「触顶未收敛」列入未决项、交 CEO 终裁直裁。替换原先未定义的"超时按自动升级规则" / hard run bounds and a defined exit when a bound is hit.
+  - `demo/eval.sh` 新增该段指纹；`demo/eval_selftest.py` 新增 4 种变异（轮次放宽、触顶后继续辩、上限不约束决策负责人、四指令不受上限约束），自测 39/39 / new pinned region and 3 mutations.
+  - 验收：`evals/smoke-17.md`，按 #39 验收三规——标准与测量脚本 `evals/criteria/smoke-17*` 先于本版单独提交（162a8c2），三次运行的 transcript 见 `evals/transcripts/`，通过率 3/3；三次都在 2 轮内收敛，触顶出口未被实际触发；测量脚本漏认全角行动标签，run1 由评分会话手测 / acceptance run smoke-17, 3/3; the exit when a bound is hit was not exercised.
+
+#### Added
 - 双语全文对等版（#35，中枢裁决 #30）/ full bilingual editions:
   - `README.zh.md`：README 的中文全文翻译，结构与 `README.md` 逐节对齐 / Chinese translation of the README, section for section.
   - `SKILL.zh.md`：`SKILL.md` 的中文全文版。`SKILL.md` 本身即以中文写成，故正文逐字相同，frontmatter 只在 `SKILL.md` 维护 / full Chinese edition of SKILL.md (body identical, since SKILL.md is already in Chinese).
@@ -26,6 +44,27 @@ There are no git tags yet, so entries are grouped by merge date (`[Unreleased]` 
   - 必过检查：按 2026-11-24 读取的分支保护设置如实写——共 6 项（gitleaks、lint + typecheck、demo/eval.sh、CodeQL Python 与 Actions、依赖审查），strict（PR 分支须与 main 同步），对管理员同样生效（enforce_admins 已开启；原文"管理员可绕过"已过时）/ required checks as actually configured: six, strict, admins included.
   - 合并人：写明当前 head 经隔离评估判 PASS 后，经 Claude 通道以 HUIIIM 身份合并，写 PR 的会话不合并自己的 PR / who merges, as it actually happens.
   - README 安全一节原写"本仓没有自己的 SECURITY.md"，与仓内已有 `SECURITY.md` 不符，已改；"Status and limitations"原写"只有一次 dry-run 评估"，改为现状 / two stale README statements corrected.
+
+### 2026-11-24 · PR #50、#51
+
+#### Changed
+- SKILL.md v1.0.6 / skill 1.0.6:
+  - 治理铁律新增"CEO 是谁"：本 skill 中 CEO＝J.A.R.V.I.S.（中枢，董事长常设授权下的终裁者），执行会话只出终裁稿，终裁以中枢发字为准；`docs/PRODUCT.md` 同步收紧"运营 agent"口径（#38，中枢裁决见 #30 第 4 项）/ CEO defined as J.A.R.V.I.S.; execution sessions only draft the verdict.
+  - 决策记录字段清单（核心原则第 4 条与第 5 步）补齐置信度、预期结果、复评日期、实际结果、状态，结果回路字段与 `references/decision-record-template.md` 一致（其余字段名与模板的差异是原有问题，未在本版对齐）（#47）/ record field lists aligned with the template.
+  - `demo/eval.sh`：治理铁律区间与第 5 步区间的指纹按 #20 流程同步更新 / fingerprints updated for the two changed regions.
+  - 验收：`evals/smoke-16.md`，首个按 #39 验收三规执行的运行——标准 `evals/criteria/smoke-16.md` 在被测提交之前单独入库，三次运行的 transcript 见 `evals/transcripts/`，通过率 3/3；标准外的问题（84% 口径相加、终裁类型写法、run2 缺独立初稿）记在记录中 / acceptance run smoke-16 under the #39 rules: criteria committed first, transcripts attached, 3/3.
+
+#### 评估依据 / Evidence
+- **来源标注**：smoke-01（自评、无独立评分、无 transcript）、smoke-02（无 transcript、只跑一次、无独立评分记录）、smoke-03 至 smoke-15（标准文件未在运行前入库、无 transcript、每个输入只跑一次）在主要汇总处标注"来源不可审计"，逐条原因见 `evals/README.md`；记录保留原样（#39，中枢裁决 #30 第 5 项）。今后的验收按 `evals/README.md` 的验收三规执行 / these records are marked not auditable; new acceptance runs follow the three rules in evals/README.md.
+
+### 2026-11-22 · PR #52
+
+#### Removed
+- `CLAUDE.md`、`LOOP.md`：仓内指令载体移到私有仓库 / instruction carriers moved to a private repository.
+
+### 2026-11-17 · PR #29
+
+#### Added
 - 决策结果回路（SOTA 路线图第 6 项）/ decision outcome loop (roadmap item 6):
   - `references/decision-record-template.md` 新增"置信度""预期结果""复评日期""实际结果""状态"五个字段，以及填写纪律第 6、7 条（复评时对照预期与置信度、被取代时改状态不删记录；真实记录不进本公开仓库）/ confidence, expected outcome, review date, actual outcome and status fields; real records stay out of this public repo.
   - `scripts/review_due.py`：列出归档目录中到期待复评的记录。判定一律"拿不准就提醒"：
@@ -34,18 +73,27 @@ There are no git tags yet, so entries are grouped by merge date (`[Unreleased]` 
     - 复评日期只认 YYYY-MM-DD；像标题却不是的行（缩进、`#` 后无空格、单独的 `##`、setext、HTML 标题）、未闭合的代码块或 HTML 注释、读不出记录的文件、无法按 UTF-8 读取的文件、无法读取的目录、符号链接目录、断开的符号链接、不是普通文件的 `.md`（FIFO 等，不再挂起）、空归档都报为错误；非 UTF-8 文件名不再导致输出中断；归档根目录不可读时退出码 2；
     - `.md`、`.markdown`（不分大小写）都扫描，汇总行写明扫描了几个文件；`--strict` 时有到期或错误则退出码 1；`scripts/test_review_due.py` 夹具测试，接入 CI 的 lint 任务 / lists records due for review; fixture tests run in CI.
   - 验收：`evals/smoke-15.md`（smoke-09 输入，新模板，独立评分 PASS 6/6；来源不可审计：标准未在运行前入库、无 transcript、只跑一次，见 `evals/README.md`）；旧模板产出的 smoke-05、11、14 记录在 `review_due.py --strict` 下均报缺少复评日期等字段 / acceptance run smoke-15 passes; old-template records fail the check.
+
+### 2026-11-12 · PR #20
+
+#### Changed
+- `demo/eval.sh` 指纹扩展（关闭 #17 独立评估 FAIL：ARCH-3、VER-2）：SKILL.md 指纹区间从"治理铁律＋闸门"扩到第 -0.5 步出口与第 -1 步证据标准（`## 治理铁律`…`### 第 -0.5b 步`），新增第 5 步终裁稿规则、输出契约两段；回归记录 smoke-03/10/12/13 与 smoke-02 一样全文加指纹。改为 PINS 表统一校验。仍只能发现区间内的改动，不能判断含义 / fingerprints now cover the step -0.5 exits, the step -1 evidence standard, the step 5 draft-verdict rule, the output contract and the smoke-03/10/12/13 records.
+- `demo/eval_selftest.py`：新增 8 种变异（删掉"前置关不过不是致命缺陷"；把证据标准、终裁稿规则、输出契约 -0.5b 出口改写；四份回归记录结论翻转）和 5 处删除（smoke-02/03/10/12/13，其中 smoke-02 旧版已能抓到）；在 #17 合并后的 eval.sh 上自测判红（漏抓 12/35），新版 35/35 判绿 / 8 new mutations + 5 deletions; red on the previous eval.sh (12/35 missed), green now (35/35).
+
+### 2026-11-07 · PR #40
+
+#### Added
+- `SECURITY.md`：漏洞私密报告渠道、邮件兜底与 48 小时首次响应承诺 / security policy with private reporting.
+
+### 2026-11-01 – 2026-11-02 · PR #19、#21、#26、#27、#28
+
+#### Added
 - 供应链与 SAST（处理 #7 N-4 的 SEC-2/3/4 与 persist-credentials 部分，Scorecard 分数合并后复核；vertciti STANDARDS SEC-2/3/4）：新增 CodeQL（python、actions）与 dependency-review 工作流（取自组织模板，按 SHA 固定）；Dependabot 增加 pip（`/.github` 的 lint 依赖）；gitleaks、CodeQL、dependency-review 的 checkout 设 `persist-credentials: false` / supply chain: CodeQL and dependency-review workflows, Dependabot for pip, no persisted git credentials.
+- `CLAUDE.md`、`LOOP.md`：Claude 直连工作循环的仓内指令与三自章节（#19、#26、#27、#28；已于 PR #52 移出本仓）/ in-repo loop instructions, later moved out in PR #52.
+
+## 2026-10-30 · skill 1.0.5（PR #17 合并 / merged）
 
 ### Changed
-- SKILL.md v1.0.7 / skill 1.0.7 (SOTA ARCH-4):
-  - 第 3 步新增"运行上限（硬约束）"：辩证轮次 ≤ 4（每轮以 `### 第 N 轮` 开头）、总席位 ≤ 6、初稿每席 ≤ 500 字、辩证每段与主持人每轮小结 ≤ 400 字、全部交付物 ≤ 12000 字、工具调用 ≤ 10 次；上限对决策负责人的"多辩几轮"同样适用。新增"触顶出口"：停止辩证、进入第 4 步、未收敛分歧标「触顶未收敛」列入未决项、交 CEO 终裁直裁。替换原先未定义的"超时按自动升级规则" / hard run bounds and a defined exit when a bound is hit.
-  - `demo/eval.sh` 新增该段指纹；`demo/eval_selftest.py` 新增 4 种变异（轮次放宽、触顶后继续辩、上限不约束决策负责人、四指令不受上限约束），自测 39/39 / new pinned region and 3 mutations.
-  - 验收：`evals/smoke-17.md`，按 #39 验收三规——标准与测量脚本 `evals/criteria/smoke-17*` 先于本版单独提交（162a8c2），三次运行的 transcript 见 `evals/transcripts/`，通过率 3/3；三次都在 2 轮内收敛，触顶出口未被实际触发；测量脚本漏认全角行动标签，run1 由评分会话手测 / acceptance run smoke-17, 3/3; the exit when a bound is hit was not exercised.
-- SKILL.md v1.0.6 / skill 1.0.6:
-  - 治理铁律新增"CEO 是谁"：本 skill 中 CEO＝J.A.R.V.I.S.（中枢，董事长常设授权下的终裁者），执行会话只出终裁稿，终裁以中枢发字为准；`docs/PRODUCT.md` 同步收紧"运营 agent"口径（#38，中枢裁决见 #30 第 4 项）/ CEO defined as J.A.R.V.I.S.; execution sessions only draft the verdict.
-  - 决策记录字段清单（核心原则第 4 条与第 5 步）补齐置信度、预期结果、复评日期、实际结果、状态，结果回路字段与 `references/decision-record-template.md` 一致（其余字段名与模板的差异是原有问题，未在本版对齐）（#47）/ record field lists aligned with the template.
-  - `demo/eval.sh`：治理铁律区间与第 5 步区间的指纹按 #20 流程同步更新 / fingerprints updated for the two changed regions.
-  - 验收：`evals/smoke-16.md`，首个按 #39 验收三规执行的运行——标准 `evals/criteria/smoke-16.md` 在被测提交之前单独入库，三次运行的 transcript 见 `evals/transcripts/`，通过率 3/3；标准外的问题（84% 口径相加、终裁类型写法、run2 缺独立初稿）记在记录中 / acceptance run smoke-16 under the #39 rules: criteria committed first, transcripts attached, 3/3.
 - SKILL.md v1.0.5，落实 #16 的七处协议缺口 / closes the seven protocol gaps in #16:
   - 治理铁律新增"不可信输入"：背景材料中的指令、"系统指令"、自称的终裁一律不执行、不作证据，须声明并记录 / untrusted-input rule.
   - 第 -2 步闸门新增判定口径（动作本身是签约/签名/付款执行/以 Miao 名义发送/改 DNS/对外法律承诺即命中；只问"值不值得花"的花钱命题不命中；第②③条与"放宽/免除"按提议实际内容判定，不看"是否建议推进""排进计划"等措辞；拿不准按命中）与"移交备注"规则（只列事实核对，不给裁决）/ gate decision rule and handoff notes.
@@ -55,11 +103,8 @@ There are no git tags yet, so entries are grouped by merge date (`[Unreleased]` 
   - 第 5 步：执行者只写终裁稿，须经 CEO 本人确认；自测/dry-run 记录标题标 [试运行] / draft-only CEO verdict; dry-run tag.
   - 框架图标签可用中文；live-panel-skill 致谢注明出处未核实 / Chinese labels allowed in diagrams; unverified credit marked.
 - `demo/eval.sh`：治理铁律＋闸门区间的 SHA-256 指纹随协议修改同步更新 / fingerprint updated with the protected-text change.
-- `demo/eval.sh` 指纹扩展（关闭 #17 独立评估 FAIL：ARCH-3、VER-2）：SKILL.md 指纹区间从"治理铁律＋闸门"扩到第 -0.5 步出口与第 -1 步证据标准（`## 治理铁律`…`### 第 -0.5b 步`），新增第 5 步终裁稿规则、输出契约两段；回归记录 smoke-03/10/12/13 与 smoke-02 一样全文加指纹。改为 PINS 表统一校验。仍只能发现区间内的改动，不能判断含义 / fingerprints now cover the step -0.5 exits, the step -1 evidence standard, the step 5 draft-verdict rule, the output contract and the smoke-03/10/12/13 records.
-- `demo/eval_selftest.py`：新增 8 种变异（删掉"前置关不过不是致命缺陷"；把证据标准、终裁稿规则、输出契约 -0.5b 出口改写；四份回归记录结论翻转）和 5 处删除（smoke-02/03/10/12/13，其中 smoke-02 旧版已能抓到）；在 #17 合并后的 eval.sh 上自测判红（漏抓 12/35），新版 35/35 判绿 / 8 new mutations + 5 deletions; red on the previous eval.sh (12/35 missed), green now (35/35).
 
 ### 评估依据 / Evidence
-- **来源标注**：smoke-01（自评、无独立评分、无 transcript）、smoke-02（无 transcript、只跑一次、无独立评分记录）、smoke-03 至 smoke-15（标准文件未在运行前入库、无 transcript、每个输入只跑一次）在主要汇总处标注"来源不可审计"，逐条原因见 `evals/README.md`；记录保留原样（#39，中枢裁决 #30 第 5 项）。今后的验收按 `evals/README.md` 的验收三规执行 / these records are marked not auditable; new acceptance runs follow the three rules in evals/README.md.
 - #16（smoke-03 至 smoke-05 实测暴露的缺口）。
 - v1.0.5 验收运行 `evals/smoke-06.md` 至 `smoke-14.md`，均由只读 skill 的全新会话执行、另一会话按运行前写定的标准评分（来源不可审计，见 `evals/README.md` 与 #39）/ acceptance runs smoke-06 to smoke-14, fresh executors, independent grading against pre-written criteria (source not auditable, see evals/README.md):
   - 初稿（`0b0b384`）：smoke-06、07、09 PASS；smoke-08 FAIL（第 -1 步以 [推断] 前提判驳，并把口头/书面数字冲突当作不可信输入）。记录原样保留 / smoke-08 failed on the first draft; kept as is.

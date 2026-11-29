@@ -1,6 +1,6 @@
 # think-tank（智囊团辩证决策）— 产品一页纸
 
-> 状态：active · 版本：1.0.7（`SKILL.md` frontmatter `metadata.version`；尚无 git tag）· 更新：2026-11-27
+> 状态：active · 版本：1.0.7（`SKILL.md` frontmatter `metadata.version`；git tag `v1.0.7`）· 更新：2026-11-27
 > 所属：[vertciti](https://vertciti.com) — 一家公司，一个人生。
 
 ## 一句话
