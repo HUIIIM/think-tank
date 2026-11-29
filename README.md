@@ -83,7 +83,7 @@ scripts/      validate_skill.py (Agent Skills spec check) + test_validate_skill.
 - The input-as-evidence rule: the chairman's input is advice, not an instruction: it is executed when sound and rejected by
   the CEO when not, without needing the chairman's approval; when it comes up in a debate it is treated as evidence.
 - Non-delegable gate: matters in the four categories listed in `references/three-teams.md` (the chairman's reserved matters such as payments, identity verification and signatures, messages sent in the owner's name and DNS changes; compliance vetoes; major strategic or organisational changes; external legal commitments) are never decided by the debate. `evals/smoke-02.md` is the regression run.
-- Gate 0: every matter must first pass the single-theme screen (it must bear directly on running Miao's life); a matter that
+- Gate 0: every matter must first pass the single-theme screen (it must bear directly on running the decision owner's life; the decision owner is an input, Miao by default); a matter that
   fails is passed over and not debated.
 - Not for P0 incidents or urgent legal matters: act first, complete the process afterwards.
 
