@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "check_parity.py"
-FILES = ("SKILL.md", "SKILL.zh.md", "README.md", "README.zh.md")
+FILES = ("SKILL.md", "SKILL.zh.md", "SKILL.en.md", "README.md", "README.zh.md")
 
 Edit = Callable[[Path], None]
 
@@ -94,6 +94,13 @@ CASES: dict[str, tuple[Edit, int, str]] = {
     "README paragraph dropped in Chinese": (replace("README.zh.md", "产品一页纸：[docs/PRODUCT.md](docs/PRODUCT.md) · 变更日志：[CHANGELOG.md](CHANGELOG.md)\n\n", ""), 1, "段落数"),
     "README paragraph split in Chinese": (replace("README.zh.md", "输出是一份存档的决策记录", "\n输出是一份存档的决策记录"), 1, "段落数"),
     "README table cell dropped in Chinese": (replace("README.zh.md", "| 类型 | vertciti skill（agent skill，定义见 [SKILL.md](SKILL.md)） |", "| 类型 vertciti skill（agent skill，定义见 [SKILL.md](SKILL.md)） |"), 1, "单元格数"),
+    "SKILL.en.md list item dropped": (replace("SKILL.en.md", "\n- ", "\n", ), 1, "SKILL.en.md 与 SKILL.md 正文 的列表项数"),
+    "SKILL.en.md inline code altered": (replace("SKILL.en.md", "`继续`", "`continue`"), 1, "SKILL.en.md 与 SKILL.md 正文 的行内代码"),
+    "SKILL.en.md heading level differs": (replace("SKILL.en.md", "\n## ", "\n### "), 1, "SKILL.en.md 与 SKILL.md 正文 的标题层级序列"),
+    "SKILL.en.md prose reworded only": (replace("SKILL.en.md", "dropped outright", "set aside outright"), 0, "通过"),
+    "SKILL.en.md header note changed only": (replace("SKILL.en.md", "reference translation", "translation"), 0, "通过"),
+    "SKILL.en.md marker missing": (replace("SKILL.en.md", "<!-- Body starts", "<!-- Body"), 1, "SKILL.en.md 须恰有一行正文开始标记"),
+    "SKILL.en.md missing": (remove("SKILL.en.md"), 1, "无法读取"),
     "README.zh.md missing": (remove("README.zh.md"), 1, "无法读取"),
     "SKILL.zh.md missing": (remove("SKILL.zh.md"), 1, "无法读取"),
 }

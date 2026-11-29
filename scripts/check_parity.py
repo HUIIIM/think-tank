@@ -11,6 +11,11 @@
   anchors and the README.md <-> README.zh.md cross-links are ignored), so a section,
   paragraph, row, cell, bullet, path or link added to or dropped from one edition fails.
 
+- SKILL.en.md is the English full-text edition (issue #54; SKILL.md prevails if they
+  disagree). Everything after its marker line must have the same structure as the SKILL.md
+  body, by the same measures as the README pair; inline code spans are kept verbatim
+  (including Chinese command words), so they must match exactly as well.
+
 Limits: a changed or dropped sentence inside a paragraph is not detected, nor are bare URLs
 or emphasis such as **bold**, so the README translation is kept in step by hand. Cells are
 counted by "|" characters, so a "|" inside inline code in a table row counts too. Headings are ATX headings at column 0 ("#" to "######"); indented and setext
@@ -25,6 +30,7 @@ import sys
 from pathlib import Path
 
 MARKER = "<!-- 正文开始：以下与 SKILL.md 正文（frontmatter 之后）逐字相同，由 scripts/check_parity.py 校验 -->"
+EN_MARKER = "<!-- Body starts: structure mirrors the SKILL.md body (after its frontmatter); checked by scripts/check_parity.py -->"
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 
 
@@ -82,11 +88,28 @@ def structure(text: str) -> tuple[list[int], int, int, int, int, list[int], list
     return levels, rows, blocks, items, paragraphs, cells, sorted(code), sorted(links)
 
 
+def compare(base_name: str, base: str, other_name: str, other: str) -> list[str]:
+    """Structural differences between two editions of one document."""
+    problems: list[str] = []
+    a, b = structure(base), structure(other)
+    names = ("标题层级序列", "表格行数", "代码块数", "列表项数", "段落数", "各表格行的单元格数")
+    for name, x, y in zip(names, a[:6], b[:6]):
+        if x != y:
+            problems.append(f"{other_name} 与 {base_name} 的{name}不一致：{y} ≠ {x}")
+    for name, x, y in (("行内代码", a[6], b[6]), ("链接目标", a[7], b[7])):
+        only_base = sorted(set(x) - set(y)) + [v for v in set(x) & set(y) if x.count(v) > y.count(v)]
+        only_other = sorted(set(y) - set(x)) + [v for v in set(x) & set(y) if y.count(v) > x.count(v)]
+        if only_base or only_other:
+            problems.append(f"{other_name} 与 {base_name} 的{name}不一致：仅 {base_name} 有或更多 {only_base}，仅 {other_name} 有或更多 {only_other}")
+    return problems
+
+
 def check(root: Path) -> list[str]:
     problems: list[str] = []
     try:
         skill = (root / "SKILL.md").read_text(encoding="utf-8")
         skill_zh = (root / "SKILL.zh.md").read_text(encoding="utf-8")
+        skill_en = (root / "SKILL.en.md").read_text(encoding="utf-8")
         readme = (root / "README.md").read_text(encoding="utf-8")
         readme_zh = (root / "README.zh.md").read_text(encoding="utf-8")
     except OSError as e:
@@ -103,16 +126,12 @@ def check(root: Path) -> list[str]:
             a, b = body.split("\n"), zh_body.split("\n")
             n = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
             problems.append(f"SKILL.zh.md 正文与 SKILL.md 不一致（正文第 {n + 1} 行起）")
-    en, zh = structure(readme), structure(readme_zh)
-    names = ("标题层级序列", "表格行数", "代码块数", "列表项数", "段落数", "各表格行的单元格数")
-    for name, x, y in zip(names, en[:6], zh[:6]):
-        if x != y:
-            problems.append(f"README.zh.md 与 README.md 的{name}不一致：{y} ≠ {x}")
-    for name, x, y in (("行内代码", en[6], zh[6]), ("链接目标", en[7], zh[7])):
-        only_en = sorted(set(x) - set(y)) + [v for v in set(x) & set(y) if x.count(v) > y.count(v)]
-        only_zh = sorted(set(y) - set(x)) + [v for v in set(x) & set(y) if y.count(v) > x.count(v)]
-        if only_en or only_zh:
-            problems.append(f"README.zh.md 与 README.md 的{name}不一致：仅英文版或英文版更多 {only_en}，仅中文版或中文版更多 {only_zh}")
+    problems += compare("README.md", readme, "README.zh.md", readme_zh)
+    if body is not None:
+        if skill_en.count(EN_MARKER) != 1:
+            problems.append("SKILL.en.md 须恰有一行正文开始标记")
+        else:
+            problems += compare("SKILL.md 正文", body, "SKILL.en.md", skill_en.split(EN_MARKER, 1)[1])
     return problems
 
 

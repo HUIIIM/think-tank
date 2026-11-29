@@ -10,7 +10,7 @@ strategic or cross-domain calls.
 | Type | vertciti skill (agent skill defined in [SKILL.md](SKILL.md)) |
 | Install / use | Load `SKILL.md` as a skill in your agent; try the zero-dependency demo with `python3 demo/run.py --topic "..."` |
 | Licence | MIT ([LICENSE](LICENSE)), Copyright (c) 2026 Jiahui Miao |
-| Languages | README in English and 简体中文 ([README.zh.md](README.zh.md)) · skill text in 简体中文 ([SKILL.md](SKILL.md); full Chinese edition [SKILL.zh.md](SKILL.zh.md), body kept identical to it) · references and demo output in 简体中文 |
+| Languages | README in English and 简体中文 ([README.zh.md](README.zh.md)) · skill text in 简体中文 ([SKILL.md](SKILL.md); full Chinese edition [SKILL.zh.md](SKILL.zh.md), body kept identical to it; English full-text edition [SKILL.en.md](SKILL.en.md), a reference translation, SKILL.md prevails) · references and demo output in 简体中文 |
 | Contact | Security: see [Security](#security) · Product: [vertciti.com](https://vertciti.com) |
 
 ## Overview
@@ -60,6 +60,7 @@ recorded in [`evals/smoke-01.md`](evals/smoke-01.md).
 ```
 SKILL.md      the skill: debate protocol, input and output contracts
 SKILL.zh.md   full Chinese edition of SKILL.md (body identical, checked by scripts/check_parity.py)
+SKILL.en.md   English full-text edition of SKILL.md (same structure, checked by scripts/check_parity.py)
 README.zh.md  Chinese translation of this README (same structure, checked by scripts/check_parity.py)
 demo/         topic -> demo/output/decision-draft.md (skeleton) + eval.sh
 references/   three-team charter, decision-record template
@@ -114,10 +115,10 @@ Issues and pull requests are welcome. Claims about debate quality need a worked 
 Changes land by pull request. An isolated assessment session reviews each PR head and posts a PASS / FAIL
 verdict as a PR comment; after a PASS on the current head, the PR is merged through the Claude channel under
 the HUIIIM account. The session that wrote a PR never merges it. A change to `README.md` must be mirrored in
-`README.zh.md`, and a change to the body of `SKILL.md` in `SKILL.zh.md`. CI checks that the `SKILL.zh.md` body
-matches `SKILL.md` character for character (line endings normalised), and that `README.zh.md` has the same structure as `README.md` (headings,
+`README.zh.md`, and a change to the body of `SKILL.md` in `SKILL.zh.md` and `SKILL.en.md`. CI checks that the `SKILL.zh.md` body
+matches `SKILL.md` character for character (line endings normalised), and that `README.zh.md` and `SKILL.en.md` have the same structure as `README.md` and the `SKILL.md` body (headings,
 table rows and cells, code blocks, list items, paragraphs, inline code and link targets); it cannot catch a changed sentence inside a paragraph,
-so the README translation is kept in step by hand.
+so the README and SKILL.en.md translations are kept in step by hand.
 
 ## Licence
 

@@ -33,7 +33,7 @@ jobs:
         run: python scripts/test_validate_skill.py
       - name: review_due fixtures
         run: python scripts/test_review_due.py
-      - name: Bilingual parity (SKILL.zh.md, README.zh.md)
+      - name: Bilingual parity (SKILL.zh.md, SKILL.en.md, README.zh.md)
         run: python scripts/check_parity.py .
       - name: Parity checker fixtures
         run: python scripts/test_check_parity.py

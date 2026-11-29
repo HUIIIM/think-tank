@@ -9,7 +9,7 @@
 | 类型 | vertciti skill（agent skill，定义见 [SKILL.md](SKILL.md)） |
 | 安装 / 使用 | 在你的 agent 中把 `SKILL.md` 作为 skill 加载；零依赖 demo：`python3 demo/run.py --topic "..."` |
 | 许可 | MIT（[LICENSE](LICENSE)），Copyright (c) 2026 Jiahui Miao |
-| 语言 | README 有英文（[README.md](README.md)）与简体中文（本文件）两版 · skill 正文为简体中文（[SKILL.md](SKILL.md)；中文全文版 [SKILL.zh.md](SKILL.zh.md) 正文与其逐字一致）· references 与 demo 输出为简体中文 |
+| 语言 | README 有英文（[README.md](README.md)）与简体中文（本文件）两版 · skill 正文为简体中文（[SKILL.md](SKILL.md)；中文全文版 [SKILL.zh.md](SKILL.zh.md) 正文与其逐字一致；英文全文版 [SKILL.en.md](SKILL.en.md) 为参考译本，冲突时以 SKILL.md 为准）· references 与 demo 输出为简体中文 |
 | 联系 | 安全问题：见[安全](#安全) · 产品：[vertciti.com](https://vertciti.com) |
 
 ## 概述
@@ -56,6 +56,7 @@ demo 生成一份带五节的草稿骨架，标为 demo 草稿。它检查从议
 ```
 SKILL.md      skill 本体：辩论协议、输入与输出契约
 SKILL.zh.md   SKILL.md 的中文全文版（正文逐字相同，由 scripts/check_parity.py 校验）
+SKILL.en.md   SKILL.md 的英文全文版（结构相同，由 scripts/check_parity.py 校验）
 README.zh.md  本 README 的中文版（结构相同，由 scripts/check_parity.py 校验）
 demo/         议题 -> demo/output/decision-draft.md（骨架）+ eval.sh
 references/   三队章程、决策记录模板
@@ -105,9 +106,9 @@ lint 工具只针对 Linux x86_64 / Python 3.12 做了哈希固定（`.github/re
 
 改动一律通过 pull request 合入。每个 PR 的当前 head 由一个隔离的评估会话审查，并以 PR 评论给出 PASS / FAIL
 判定；当前 head 判 PASS 后，经 Claude 通道以 HUIIIM 身份合并。写 PR 的会话从不合并自己的 PR。改 `README.md`
-须同步改 `README.zh.md`，改 `SKILL.md` 正文须同步改 `SKILL.zh.md`。CI 校验 `SKILL.zh.md` 正文与 `SKILL.md`
-逐字相同（换行符统一后），以及 `README.zh.md` 与 `README.md` 结构一致（标题、表格行与单元格、代码块、列表项、段落、行内代码与链接目标）；
-段落内某句话改了它查不出，README 译文须人工同步。
+须同步改 `README.zh.md`，改 `SKILL.md` 正文须同步改 `SKILL.zh.md` 与 `SKILL.en.md`。CI 校验 `SKILL.zh.md` 正文与 `SKILL.md`
+逐字相同（换行符统一后），以及 `README.zh.md`、`SKILL.en.md` 分别与 `README.md`、`SKILL.md` 正文结构一致（标题、表格行与单元格、代码块、列表项、段落、行内代码与链接目标）；
+段落内某句话改了它查不出，README 与 SKILL.en.md 的译文须人工同步。
 
 ## 许可
 
