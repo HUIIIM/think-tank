@@ -1,15 +1,17 @@
 # Changelog / 变更日志
 
 本文件记录本仓库的所有重要变更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
-版本以 git tag 标记（首个 tag 为 `v1.0.7`，已备好、尚未推送）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.8`，位于 `metadata.version`）及其 Changelog 节。
+版本以 git tag 标记（首个 tag 为 `v1.0.7`，已备好、尚未推送）；此前的改动按合并日期（UTC）分节，`[Unreleased]` 为尚未合并的改动；skill 自身的版本号见 `SKILL.md` frontmatter（当前 `1.0.9`，位于 `metadata.version`）及其 Changelog 节。
 
 All notable changes to this repository are documented here, following [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Releases are marked by git tags (the first is `v1.0.7`, prepared but not pushed yet); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.8`, under `metadata.version`).
+Releases are marked by git tags (the first is `v1.0.7`, prepared but not pushed yet); earlier changes are grouped by merge date (UTC), and `[Unreleased]` holds what is not merged yet; the skill's own version lives in `SKILL.md` (currently `1.0.9`, under `metadata.version`).
 
 ## [Unreleased]
 
 ### Changed
 
+- skill 1.0.9：决策负责人改为输入参数（默认 Miao；只认决策陈述中写明的人），Stake、门禁 0、蓝队、开场定义、three-teams、决策记录模板与 demo 骨架随之改写；董事长、CEO 与不得代裁四条不变 / the decision owner becomes an input (default Miao; only a name in the decision statement counts); chairman, CEO and the four non-delegable categories unchanged (#8 roadmap item 9, PR #65).
+- 出处说明：章程正本未公开；黄升一书出处未核实；W1/R8/H-017 为内部编号；live-panel-skill 补同名公开仓库链接，归属注明为推断 / provenance notes: charter not public, 黄升 book unverified, W1/R8/H-017 internal, live-panel-skill linked with the attribution marked as an inference (#8 roadmap item 10, PR #65).
 - skill 1.0.8：落实 #18 第 24–31 项 / implements #18 items 24–31 (PR #64):
   - 决策负责人本人的流程要求不按"不可信输入"处理；超限请求以运行上限为依据拒绝，按普通证据输入记录 / the owner's own process requests are not untrusted input; over-bound requests are refused on the run bounds and recorded as evidence;
   - 运行中被拒的请求写进当轮小结，并在决策记录中逐项列出 / requests refused mid-run go into that round's summary and get one entry each in the decision record;
