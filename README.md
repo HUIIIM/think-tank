@@ -125,3 +125,7 @@ so the README and SKILL.en.md translations are kept in step by hand.
 MIT — see [LICENSE](LICENSE). Copyright (c) 2026 Jiahui Miao.
 
 Built by vertciti — https://vertciti.com
+
+---
+
+Jiahui Miao — Participates in 3GPP working on 6G core network standards; founder of vertciti, building [N=1 personal AI infrastructure](https://vertciti.com/en/answers/n1-personal-ai/).
