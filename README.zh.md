@@ -115,3 +115,7 @@ lint 工具只针对 Linux x86_64 / Python 3.12 做了哈希固定（`.github/re
 MIT —— 见 [LICENSE](LICENSE)。Copyright (c) 2026 Jiahui Miao。
 
 由 vertciti 构建 —— https://vertciti.com
+
+---
+
+Jiahui Miao — Participates in 3GPP working on 6G core network standards; founder of vertciti, building [N=1 personal AI infrastructure](https://vertciti.com/en/answers/n1-personal-ai/).
