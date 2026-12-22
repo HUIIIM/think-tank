@@ -2,8 +2,12 @@
 # Installed with --require-hashes (SOTA SEC-A5). Regenerate hashes when bumping.
 # mypy 2.x adds ast-serialize, librt and pathspec as runtime dependencies; they are listed
 # here because the workflow installs with --no-deps.
-shellcheck-py==0.11.0.1 \
-    --hash=sha256:1b274df81de5b000ff78db433e7328b87e52e3c38481c60f8e488c3095beef05
+shellcheck-py==0.12.0.1 \
+    --hash=sha256:31ffd1104e3855bcb4801325d499bc132128830dd45d32cb867885123b9aa0ef \
+    --hash=sha256:ba81508debf530849fbfdf0abb97490ca42a5a88b4bb46372dd38f1079096be5 \
+    --hash=sha256:d704211f984dcf4a2af86fa170e93cb1dcdb175da9e2a4d14e4850a8be95b510 \
+    --hash=sha256:e9bb2348dd4bfb4a5688554aa9e7952b5a49c00c94c176c25db2c7e5bf5cec81 \
+    --hash=sha256:f0c890c1a63ac690b570c3e84c8e9f4d37cf82dd0e8166c81ffd99287f9486c7
 ruff==0.17.4 \
     --hash=sha256:2cd025509b2e15721b426fc70fd946d71f43b3db3b08e946dfec2d696d911690
 mypy==2.4.1 \
